@@ -27,6 +27,17 @@ process.on('uncaughtException', (err) => {
   console.error('[uncaughtException]', err);
 });
 
+// Validate required environment variables before doing anything else
+const REQUIRED_ENV_VARS = ['DISCORD_TOKEN', 'FORUM_USERNAME', 'FORUM_PASSWORD', 'REVIEW_CHANNEL_ID'];
+const missingVars = REQUIRED_ENV_VARS.filter((key) => !process.env[key] || process.env[key].trim() === '');
+if (missingVars.length > 0) {
+  console.error(
+    `[startup] Missing or empty required environment variable(s): ${missingVars.join(', ')}. ` +
+    'Please set them before starting the bot.'
+  );
+  process.exit(1);
+}
+
 function withTimeout(promise, ms, message) {
   let timeout;
   const timer = new Promise((_, reject) => {
