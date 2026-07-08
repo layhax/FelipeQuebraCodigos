@@ -326,4 +326,9 @@ client.on(Events.InteractionCreate, async (interaction) => {
   }
 });
 
-client.login(process.env.DISCORD_TOKEN);
+const token = (process.env.DISCORD_TOKEN || '').trim();
+if (!token) {
+  console.error('[fatal] DISCORD_TOKEN is missing or empty after trimming. Please set a valid token.');
+  process.exit(1);
+}
+client.login(token);
