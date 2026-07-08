@@ -29,6 +29,15 @@ async function wait(ms) {
 }
 
 async function postReport({ categoryUrl, title, content, tags = [], attachments = [] }) {
+  const REQUIRED_FORUM_VARS = ['FORUM_USERNAME', 'FORUM_PASSWORD'];
+  const missingVars = REQUIRED_FORUM_VARS.filter((key) => !process.env[key] || process.env[key].trim() === '');
+  if (missingVars.length > 0) {
+    throw new Error(
+      `Missing or empty required environment variable(s): ${missingVars.join(', ')}. ` +
+      'Cannot authenticate with the forum without valid credentials.'
+    );
+  }
+
   const executablePath = getExecutablePath();
   console.log('[Puppeteer] Chromium usado:', executablePath || 'padrão do Puppeteer');
   console.log('[Puppeteer] DBUS_SESSION_BUS_ADDRESS:', process.env.DBUS_SESSION_BUS_ADDRESS || 'não definido');
